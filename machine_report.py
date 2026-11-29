@@ -29,13 +29,15 @@ total_parts = 0
 total_defective_parts = 0
 
 
-
+machines = []
 
 while True:
+    checked_machines += 1
     parts_produced = check_user_input("Enter the amount of parts the machine produced: ")
     if parts_produced == 0:
         print("No parts Produced today, there are no defective parts")
         defective_parts = 0
+        machines.append(f"Machine {checked_machines}: no production")
     else:
         defective_parts = check_user_input(
             "Enter the amount of defective parts: ",
@@ -44,18 +46,26 @@ while True:
         )
         defect_rate = defective_parts / parts_produced * 100
         print("defect rate is:", defect_rate, "%")
+        
+        machines.append(f"Machine {checked_machines}: {parts_produced} produced, {defective_parts} defective")
 
-    checked_machines += 1
+    
     total_parts += parts_produced
     total_defective_parts += defective_parts
+
+    
 
     if not check_another_machine():
         break
 
 print("Summary:")
 print("Machines checked:", checked_machines)
+for machine in machines:
+    print(machine)
 print("Total parts produced:", total_parts)
 print("Total defective parts:", total_defective_parts)
+
+
 if total_parts == 0:
     print("No parts were produced on any machine, so there is no overall defect rate to calculate.")
 else:
