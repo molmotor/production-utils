@@ -27,6 +27,8 @@ def check_another_machine():
 checked_machines = 0
 total_parts = 0
 total_defective_parts = 0
+highest_defect_rate = -1
+highest_machine_num = None
 
 
 machines = []
@@ -46,8 +48,10 @@ while True:
         )
         defect_rate = defective_parts / parts_produced * 100
         print("defect rate is:", defect_rate, "%")
-        
         machines.append(f"Machine {checked_machines}: {parts_produced} produced, {defective_parts} defective")
+        if defect_rate > highest_defect_rate:
+            highest_defect_rate = defect_rate
+            highest_machine_num = checked_machines
 
     
     total_parts += parts_produced
@@ -62,6 +66,8 @@ print("Summary:")
 print("Machines checked:", checked_machines)
 for machine in machines:
     print(machine)
+if highest_machine_num is not None:
+    print(f"Highest defect rate: Machine {highest_machine_num} ({highest_defect_rate} %)")
 print("Total parts produced:", total_parts)
 print("Total defective parts:", total_defective_parts)
 
