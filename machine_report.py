@@ -39,7 +39,7 @@ while True:
     if parts_produced == 0:
         print("No parts Produced today, there are no defective parts")
         defective_parts = 0
-        machines.append(f"Machine {checked_machines}: no production")
+        machines.append({"Machine": checked_machines, "Parts produced": 0, "Defective parts": 0})
     else:
         defective_parts = check_user_input(
             "Enter the amount of defective parts: ",
@@ -48,16 +48,13 @@ while True:
         )
         defect_rate = defective_parts / parts_produced * 100
         print("defect rate is:", defect_rate, "%")
-        machines.append(f"Machine {checked_machines}: {parts_produced} produced, {defective_parts} defective")
+        machines.append({"Machine": checked_machines, "Parts produced": parts_produced, "Defective parts": defective_parts})
         if defect_rate > highest_defect_rate:
             highest_defect_rate = defect_rate
             highest_machine_num = checked_machines
 
-    
     total_parts += parts_produced
     total_defective_parts += defective_parts
-
-    
 
     if not check_another_machine():
         break
@@ -65,7 +62,10 @@ while True:
 print("Summary:")
 print("Machines checked:", checked_machines)
 for machine in machines:
-    print(machine)
+    if machine["Parts produced"] == 0:
+        print(f"Machine {machine['Machine']}: no production")
+    else:
+        print(f"Machine {machine['Machine']}: {machine['Parts produced']} produced, {machine['Defective parts']} defective")
 if highest_machine_num is not None:
     print(f"Highest defect rate: Machine {highest_machine_num} ({highest_defect_rate} %)")
 print("Total parts produced:", total_parts)
