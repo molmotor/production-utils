@@ -28,6 +28,13 @@ def calculate_defect_rate(parts_produced, defective_parts):
     return defective_parts / parts_produced * 100
 
 
+def find_highest_defect_rate(defect_rate, highest_defect_rate, highest_machine_num, checked_machines):
+    if defect_rate > highest_defect_rate:
+        highest_defect_rate = defect_rate
+        highest_machine_num = checked_machines
+    return highest_defect_rate, highest_machine_num
+
+
 def main():
     checked_machines = 0
     total_parts = 0
@@ -53,9 +60,9 @@ def main():
             defect_rate = calculate_defect_rate(parts_produced, defective_parts)
             print("Defect rate is:", defect_rate, "%")
             machines.append({"Machine": checked_machines, "Parts produced": parts_produced, "Defective parts": defective_parts})
-            if defect_rate > highest_defect_rate:
-                highest_defect_rate = defect_rate
-                highest_machine_num = checked_machines
+            highest_defect_rate, highest_machine_num = find_highest_defect_rate(
+                defect_rate, highest_defect_rate, highest_machine_num, checked_machines
+            )
 
         total_parts += parts_produced
         total_defective_parts += defective_parts
@@ -70,17 +77,4 @@ def main():
             print(f"Machine {machine['Machine']}: no production")
         else:
             print(f"Machine {machine['Machine']}: {machine['Parts produced']} produced, {machine['Defective parts']} defective")
-    if highest_machine_num is not None:
-        print(f"Highest defect rate: Machine {highest_machine_num} ({highest_defect_rate} %)")
-    print("Total parts produced:", total_parts)
-    print("Total defective parts:", total_defective_parts)
-
-    if total_parts == 0:
-        print("No parts were produced on any machine, so there is no overall defect rate to calculate.")
-    else:
-        overall_defect_rate = calculate_defect_rate(total_parts, total_defective_parts)
-        print("Overall defect rate:", overall_defect_rate, "%")
-
-
-if __name__ == "__main__":
-    main()
+    if highest_machine_num is
