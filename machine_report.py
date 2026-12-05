@@ -35,10 +35,17 @@ def find_highest_defect_rate(defect_rate, highest_defect_rate, highest_machine_n
     return highest_defect_rate, highest_machine_num
 
 
-def main():
-    checked_machines = 0
+def calculate_totals(machines):
     total_parts = 0
     total_defective_parts = 0
+    for machine in machines:
+        total_parts += machine["Parts produced"]
+        total_defective_parts += machine["Defective parts"]
+    return total_parts, total_defective_parts
+
+
+def main():
+    checked_machines = 0
     highest_defect_rate = -1
     highest_machine_num = None
 
@@ -64,11 +71,10 @@ def main():
                 defect_rate, highest_defect_rate, highest_machine_num, checked_machines
             )
 
-        total_parts += parts_produced
-        total_defective_parts += defective_parts
-
         if not check_another_machine():
             break
+
+    total_parts, total_defective_parts = calculate_totals(machines)
 
     print("Summary:")
     print("Machines checked:", checked_machines)
@@ -77,4 +83,17 @@ def main():
             print(f"Machine {machine['Machine']}: no production")
         else:
             print(f"Machine {machine['Machine']}: {machine['Parts produced']} produced, {machine['Defective parts']} defective")
-    if highest_machine_num is
+    if highest_machine_num is not None:
+        print(f"Highest defect rate: Machine {highest_machine_num} ({highest_defect_rate} %)")
+    print("Total parts produced:", total_parts)
+    print("Total defective parts:", total_defective_parts)
+
+    if total_parts == 0:
+        print("No parts were produced on any machine, so there is no overall defect rate to calculate.")
+    else:
+        overall_defect_rate = calculate_defect_rate(total_parts, total_defective_parts)
+        print("Overall defect rate:", overall_defect_rate, "%")
+
+
+if __name__ == "__main__":
+    main()
