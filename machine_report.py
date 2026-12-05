@@ -1,3 +1,19 @@
+import csv
+
+
+def read_machines(filename):
+    machines = []
+    with open(filename, newline="") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            machines.append({
+                "Machine": int(row["machine"]),
+                "Parts produced": int(row["parts_produced"]),
+                "Defective parts": int(row["defective_parts"]),
+            })
+    return machines
+
+
 def check_user_input(prompt, minimum=0, maximum=None):
     while True:
         try:
@@ -84,16 +100,4 @@ def main():
         else:
             print(f"Machine {machine['Machine']}: {machine['Parts produced']} produced, {machine['Defective parts']} defective")
     if highest_machine_num is not None:
-        print(f"Highest defect rate: Machine {highest_machine_num} ({highest_defect_rate} %)")
-    print("Total parts produced:", total_parts)
-    print("Total defective parts:", total_defective_parts)
-
-    if total_parts == 0:
-        print("No parts were produced on any machine, so there is no overall defect rate to calculate.")
-    else:
-        overall_defect_rate = calculate_defect_rate(total_parts, total_defective_parts)
-        print("Overall defect rate:", overall_defect_rate, "%")
-
-
-if __name__ == "__main__":
-    main()
+        print(f"Highest defect rate: Machine {highest_machine_num} ({highest_defect_rate}
